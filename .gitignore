@@ -1,0 +1,64 @@
+# ---- data (86 GB — never commit) ----
+../datasets/
+datasets/
+data/raw/
+data/processed/
+data/interim/
+*.parquet
+*.nc
+*.grib2
+*.pbf
+*.tif
+*.tiff
+*.h5
+*.hdf
+
+# ---- secrets ----
+.env
+.env.*
+.cdsapirc
+*.key
+**/serviceAccount*.json
+# Playwright browser profile used by scrape_cpcb_ccr.py — contains a real
+# Chromium "Login Data" store (saved credentials/session) for the CPCB
+# portal login. Must never be committed.
+00_download/.cpcb_browser_profile/
+00_download/_cpcb_dump/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# ---- node / next ----
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+npm-debug.log*
+
+# ---- logs & scratch ----
+outputs/*.log
+*.log
+.DS_Store
+Thumbs.db
+
+# ---- large model binaries (keep small xgb JSON, drop everything else) ----
+models/checkpoints/*.pt
+models/checkpoints/*.pth
+models/checkpoints/*.pkl
+# rf_aqi.pkl (41 MB) and xgb_aqi.pkl (1.7 MB) are the superseded early
+# direct-AQI baselines, not the production models — the 9 small xgb_pm25_*
+# JSON checkpoints below are what predict_lib.py actually loads and serve.
+
+# ---- KEEP these result artifacts (whitelist overrides the ignores above) ----
+!outputs/metrics.json
+!outputs/test_report.json
+!outputs/model_comparison.json
+!outputs/model_comparison.md
+!outputs/maps/
+!models/checkpoints/*.json
+!data/processed/features.yaml

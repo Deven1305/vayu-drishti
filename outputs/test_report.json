@@ -1,0 +1,307 @@
+{
+  "test_window": [
+    "2026-01-01",
+    "2026-07-08"
+  ],
+  "n_rows": 19752,
+  "n_cities": 117,
+  "leads": {
+    "t1": {
+      "point": {
+        "rmse": 22.801102536523594,
+        "mae": 8.696555708717982,
+        "r2": 0.5424355432003782,
+        "bias": -2.0657942847519597,
+        "rmse_persistence": 27.14036372109934,
+        "skill_vs_persistence": 0.15988220457054292,
+        "n": 19686
+      },
+      "category": {
+        "exact_acc": 0.7549019607843137,
+        "within1_acc": 0.9856750990551661,
+        "macro_f1": 0.5346465546101173
+      },
+      "alert_median": {
+        "precision": 0.7583892617449665,
+        "recall": 0.47379454926624737,
+        "f1": 0.5832258064516129,
+        "n_alert_days_obs": 954
+      },
+      "alert_p90": {
+        "precision": 0.43292325717633273,
+        "recall": 0.7746331236897275,
+        "f1": 0.5554302893649004
+      },
+      "calibration": {
+        "picp_80": 0.773697043584273,
+        "target": 0.8,
+        "mean_interval_width": 24.516830444335938
+      },
+      "per_city": {
+        "n_cities": 114,
+        "median_skill": 0.11052369049066402,
+        "worst5": [
+          {
+            "city": "kannur",
+            "skill": -0.595
+          },
+          {
+            "city": "srinagar",
+            "skill": -0.173
+          },
+          {
+            "city": "port_blair",
+            "skill": -0.114
+          },
+          {
+            "city": "agartala",
+            "skill": -0.095
+          },
+          {
+            "city": "haridwar",
+            "skill": -0.081
+          }
+        ],
+        "best5": [
+          {
+            "city": "ghaziabad",
+            "skill": 0.267
+          },
+          {
+            "city": "thiruvananthapuram",
+            "skill": 0.277
+          },
+          {
+            "city": "hubballi",
+            "skill": 0.287
+          },
+          {
+            "city": "firozabad",
+            "skill": 0.292
+          },
+          {
+            "city": "belagavi",
+            "skill": 0.294
+          }
+        ]
+      },
+      "per_season": {
+        "DJF": {
+          "rmse": 22.42186021584942,
+          "skill": 0.06093632109695879,
+          "n": 5607
+        },
+        "JJAS": {
+          "rmse": 20.74275660006602,
+          "skill": 0.09872208659567194,
+          "n": 3908
+        },
+        "MAM": {
+          "rmse": 23.744109358538214,
+          "skill": 0.211975483653424,
+          "n": 10171
+        }
+      }
+    },
+    "t2": {
+      "point": {
+        "rmse": 23.954006049747704,
+        "mae": 10.018099691790121,
+        "r2": 0.48876236016715024,
+        "bias": -2.0010974547022675,
+        "rmse_persistence": 29.54876082328563,
+        "skill_vs_persistence": 0.1893397427728688,
+        "n": 19559
+      },
+      "category": {
+        "exact_acc": 0.7230942277212536,
+        "within1_acc": 0.9830768444194489,
+        "macro_f1": 0.5379819181670245
+      },
+      "alert_median": {
+        "precision": 0.7109090909090909,
+        "recall": 0.4227027027027027,
+        "f1": 0.5301694915254237,
+        "n_alert_days_obs": 925
+      },
+      "alert_p90": {
+        "precision": 0.3525252525252525,
+        "recall": 0.7545945945945945,
+        "f1": 0.48055077452667816
+      },
+      "calibration": {
+        "picp_80": 0.7766245718083746,
+        "target": 0.8,
+        "mean_interval_width": 28.44266128540039
+      },
+      "per_city": {
+        "n_cities": 113,
+        "median_skill": 0.18217755679465297,
+        "worst5": [
+          {
+            "city": "kannur",
+            "skill": -0.477
+          },
+          {
+            "city": "haridwar",
+            "skill": -0.191
+          },
+          {
+            "city": "rishikesh",
+            "skill": -0.14
+          },
+          {
+            "city": "srinagar",
+            "skill": -0.135
+          },
+          {
+            "city": "vijayawada",
+            "skill": -0.079
+          }
+        ],
+        "best5": [
+          {
+            "city": "asansol",
+            "skill": 0.337
+          },
+          {
+            "city": "durgapur",
+            "skill": 0.338
+          },
+          {
+            "city": "belagavi",
+            "skill": 0.362
+          },
+          {
+            "city": "ghaziabad",
+            "skill": 0.372
+          },
+          {
+            "city": "noida",
+            "skill": 0.386
+          }
+        ]
+      },
+      "per_season": {
+        "DJF": {
+          "rmse": 24.927113392012544,
+          "skill": 0.14561139257731948,
+          "n": 5602
+        },
+        "JJAS": {
+          "rmse": 21.825118504758645,
+          "skill": 0.23658406349375716,
+          "n": 3791
+        },
+        "MAM": {
+          "rmse": 24.16456049583815,
+          "skill": 0.19719716004414578,
+          "n": 10166
+        }
+      }
+    },
+    "t3": {
+      "point": {
+        "rmse": 24.430646458076623,
+        "mae": 10.590750943111667,
+        "r2": 0.46173045045799443,
+        "bias": -2.0224797260119,
+        "rmse_persistence": 31.325578090199087,
+        "skill_vs_persistence": 0.2201054873518743,
+        "n": 19440
+      },
+      "category": {
+        "exact_acc": 0.7016460905349794,
+        "within1_acc": 0.9795781893004115,
+        "macro_f1": 0.5066104560495871
+      },
+      "alert_median": {
+        "precision": 0.6721014492753623,
+        "recall": 0.4122222222222222,
+        "f1": 0.5110192837465565,
+        "n_alert_days_obs": 900
+      },
+      "alert_p90": {
+        "precision": 0.3321554770318021,
+        "recall": 0.7311111111111112,
+        "f1": 0.45678583825060737
+      },
+      "calibration": {
+        "picp_80": 0.769238683127572,
+        "target": 0.8,
+        "mean_interval_width": 29.67485809326172
+      },
+      "per_city": {
+        "n_cities": 113,
+        "median_skill": 0.19843145996221934,
+        "worst5": [
+          {
+            "city": "kannur",
+            "skill": -0.468
+          },
+          {
+            "city": "haridwar",
+            "skill": -0.428
+          },
+          {
+            "city": "rishikesh",
+            "skill": -0.345
+          },
+          {
+            "city": "vijayawada",
+            "skill": -0.135
+          },
+          {
+            "city": "srinagar",
+            "skill": -0.056
+          }
+        ],
+        "best5": [
+          {
+            "city": "asansol",
+            "skill": 0.371
+          },
+          {
+            "city": "ghaziabad",
+            "skill": 0.377
+          },
+          {
+            "city": "durgapur",
+            "skill": 0.39
+          },
+          {
+            "city": "noida",
+            "skill": 0.394
+          },
+          {
+            "city": "belagavi",
+            "skill": 0.402
+          }
+        ]
+      },
+      "per_season": {
+        "DJF": {
+          "rmse": 26.225738946701064,
+          "skill": 0.18826919508978168,
+          "n": 5599
+        },
+        "JJAS": {
+          "rmse": 22.245815037061085,
+          "skill": 0.24368852185353018,
+          "n": 3679
+        },
+        "MAM": {
+          "rmse": 24.15937104966633,
+          "skill": 0.23172907469303738,
+          "n": 10162
+        }
+      }
+    }
+  },
+  "verdict": {
+    "point_ok": true,
+    "category_ok": true,
+    "alerts_usable_p90": true,
+    "calibration_ok": true
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "protocol": {
+    "train_end": "2025-06-30",
+    "val_end": "2025-12-31",
+    "target": "log1p(pm25 t+h)",
+    "features": 93
+  },
+  "leads": {
+    "t1": {
+      "persistence": {
+        "rmse": 26.81,
+        "mae": 9.85,
+        "r2": 0.371,
+        "skill_vs_persistence": 0.0,
+        "train_seconds": 0.0
+      },
+      "elasticnet": {
+        "rmse": 37.08,
+        "mae": 12.9,
+        "r2": -0.203,
+        "skill_vs_persistence": -0.383,
+        "train_seconds": 2.0
+      },
+      "random_forest": {
+        "rmse": 22.63,
+        "mae": 8.94,
+        "r2": 0.552,
+        "skill_vs_persistence": 0.156,
+        "train_seconds": 49.9
+      },
+      "hist_gbdt": {
+        "rmse": 22.82,
+        "mae": 9.21,
+        "r2": 0.544,
+        "skill_vs_persistence": 0.149,
+        "train_seconds": 51.9
+      },
+      "lightgbm": {
+        "rmse": 22.73,
+        "mae": 9.05,
+        "r2": 0.548,
+        "skill_vs_persistence": 0.152,
+        "train_seconds": 1.3
+      },
+      "xgboost": {
+        "rmse": 22.69,
+        "mae": 9.01,
+        "r2": 0.55,
+        "skill_vs_persistence": 0.154,
+        "train_seconds": 4.7
+      },
+      "ensemble_mean": {
+        "rmse": 22.62,
+        "mae": 8.97,
+        "r2": 0.552,
+        "skill_vs_persistence": 0.156,
+        "train_seconds": 0.0
+      }
+    },
+    "t2": {
+      "persistence": {
+        "rmse": 29.54,
+        "mae": 12.38,
+        "r2": 0.227,
+        "skill_vs_persistence": 0.0,
+        "train_seconds": 0.0
+      },
+      "elasticnet": {
+        "rmse": 29.03,
+        "mae": 12.73,
+        "r2": 0.254,
+        "skill_vs_persistence": 0.017,
+        "train_seconds": 9.5
+      },
+      "random_forest": {
+        "rmse": 24.25,
+        "mae": 10.5,
+        "r2": 0.479,
+        "skill_vs_persistence": 0.179,
+        "train_seconds": 211.7
+      },
+      "hist_gbdt": {
+        "rmse": 24.52,
+        "mae": 10.68,
+        "r2": 0.468,
+        "skill_vs_persistence": 0.17,
+        "train_seconds": 62.6
+      },
+      "lightgbm": {
+        "rmse": 24.2,
+        "mae": 10.46,
+        "r2": 0.481,
+        "skill_vs_persistence": 0.181,
+        "train_seconds": 12.2
+      },
+      "xgboost": {
+        "rmse": 24.31,
+        "mae": 10.5,
+        "r2": 0.477,
+        "skill_vs_persistence": 0.177,
+        "train_seconds": 19.1
+      },
+      "ensemble_mean": {
+        "rmse": 24.23,
+        "mae": 10.42,
+        "r2": 0.48,
+        "skill_vs_persistence": 0.18,
+        "train_seconds": 0.0
+      }
+    },
+    "t3": {
+      "persistence": {
+        "rmse": 31.73,
+        "mae": 13.65,
+        "r2": 0.098,
+        "skill_vs_persistence": 0.0,
+        "train_seconds": 0.0
+      },
+      "elasticnet": {
+        "rmse": 28.27,
+        "mae": 12.98,
+        "r2": 0.284,
+        "skill_vs_persistence": 0.109,
+        "train_seconds": 9.1
+      },
+      "random_forest": {
+        "rmse": 24.8,
+        "mae": 11.1,
+        "r2": 0.449,
+        "skill_vs_persistence": 0.219,
+        "train_seconds": 32.5
+      },
+      "hist_gbdt": {
+        "rmse": 25.06,
+        "mae": 11.33,
+        "r2": 0.438,
+        "skill_vs_persistence": 0.21,
+        "train_seconds": 8.2
+      },
+      "lightgbm": {
+        "rmse": 24.86,
+        "mae": 11.12,
+        "r2": 0.446,
+        "skill_vs_persistence": 0.217,
+        "train_seconds": 1.4
+      },
+      "xgboost": {
+        "rmse": 24.85,
+        "mae": 11.11,
+        "r2": 0.447,
+        "skill_vs_persistence": 0.217,
+        "train_seconds": 3.1
+      },
+      "ensemble_mean": {
+        "rmse": 24.8,
+        "mae": 11.05,
+        "r2": 0.449,
+        "skill_vs_persistence": 0.218,
+        "train_seconds": 0.0
+      }
+    }
+  }
+}

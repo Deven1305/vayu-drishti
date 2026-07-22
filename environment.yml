@@ -1,0 +1,66 @@
+# Dedicated conda environment for the AQI Smart-City project.
+# Python 3.11 = the sweet spot: every geospatial + ML + GEE package has stable
+# wheels/conda builds (3.13 is too new — rasterio/cfgrib/cartopy/pyrosm lag).
+# Geospatial libs come from conda-forge (far more reliable on Windows than pip).
+#
+# Create it:   conda env create -f environment.yml
+# Activate:    conda activate aqi
+# Update it:   conda env update -f environment.yml --prune
+name: aqi
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # ---- core ----
+  - pandas
+  - numpy
+  - pyarrow
+  - openpyxl        # read the CPCB CCR .xlsx station exports
+  - requests
+  - pyyaml
+  - tqdm
+  - python-dotenv
+  # ---- geospatial (conda-forge = reliable Windows builds) ----
+  - geopandas
+  - shapely
+  - pyproj
+  - rasterio
+  - rioxarray
+  - xarray
+  - netcdf4
+  - h5py
+  - cfgrib
+  - eccodes
+  - cartopy
+  - folium
+  # ---- ML ----
+  - scikit-learn
+  - xgboost
+  - lightgbm
+  - shap
+  - optuna
+  # ---- spatial stats (Getis-Ord Gi*, Moran's I for HCHO hotspots) ----
+  - esda
+  - libpysal
+  # ---- viz / dashboard ----
+  - matplotlib
+  - seaborn
+  - plotly
+  - streamlit
+  - pydeck
+  # ---- pip-only ----
+  - pip
+  - pip:
+      - earthengine-api
+      - geemap
+      - cdsapi
+      - earthaccess
+      - reportlab
+      - fastapi
+      - uvicorn
+      # NOTE: pyrosm was removed on purpose — its sub-dependency `cykhash` has no
+      # Windows wheel and needs a C++ compiler. We don't need it: GDAL (installed
+      # with geopandas) reads the India .osm.pbf directly, e.g.
+      #   ogr2ogr -f GeoJSON roads.geojson india-latest.osm.pbf lines -where "highway IS NOT NULL"
+      # or  geopandas.read_file("india-latest.osm.pbf", layer="lines")
+      # If you ever truly want pyrosm: install MS C++ Build Tools first, then `pip install pyrosm`.

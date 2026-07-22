@@ -1,0 +1,74 @@
+india:
+  bbox:
+    lon_min: 68.0
+    lon_max: 97.0
+    lat_min: 6.0
+    lat_max: 37.0
+  grid_res: 0.1          # degrees
+  n_lats: 311
+  n_lons: 291
+  epsg: 4326
+  era5_area: [37, 68, 6, 97]   # N,W,S,E
+  firms_area: [68, 6, 97, 37]  # W,S,E,N
+
+temporal:
+  train_years: [2020, 2021, 2022]
+  val_year: 2023
+  burning_windows:
+    paddy: ["10-01", "11-30"]
+    wheat: ["04-01", "05-31"]
+    forest: ["03-01", "05-31"]
+
+features:
+  pollutants: [PM2.5, PM10, NO2, SO2, CO, O3, NOx, NH3, Benzene, Toluene, Xylene]
+  satellite: [AOD, NO2_col, HCHO_col, SO2_col, CO_col, AER_AI]
+  met: [T2m, Td2m, RH, U10, V10, SP, PBLH, PREC]
+  derived: [pm25_phys, f_RH, FNR, FRP_lag0, FRP_lag12, FRP_lag24, FRP_lag48]
+  n_features: 26
+
+physics:
+  S_factor: 350           # calibrate on holdout
+  kasten_gamma: 0.5
+  rh_clip_lo: 0.01
+  rh_clip_hi: 0.97
+  min_pblh_km: 0.1
+
+cpcb:
+  min_valid_hours_daily: 16
+  pollutants_monitor: [PM2.5, PM10, NO2, SO2, O3, CO]
+  co_unit: mg/m3
+  gas_unit: ug/m3
+
+xgboost:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  tree_method: hist
+  device: cuda
+  early_stopping_rounds: 50
+
+cnn_lstm:
+  spatial_kernel: 5
+  spatial_channels: 128
+  lstm_hidden: 128
+  fusion_hidden: 256
+  dropout: 0.15
+  seq_len: 7
+  n_heads: 5             # pollutant output heads
+  huber_delta: 50.0
+  beta: 0.15             # physics consistency weight
+  gamma: 0.05            # non-negativity penalty
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  grad_clip: 1.0
+  epochs: 100
+  patience: 20
+  mc_passes: 100
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  checkpoints: models/checkpoints
+  outputs: outputs/maps
