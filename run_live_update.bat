@@ -11,6 +11,6 @@ REM      /sc HOURLY /mo 12 /st 06:00 /f
 REM  Remove it later:  schtasks /delete /tn "VayuDrishti-LiveUpdate" /f
 REM ===========================================================================
 call conda activate aqi
-cd /d D:\Deven\1_Hackathon\ISRO\aqi_hcho_india
+cd /d %~dp0
 python 00_download\live_update.py >> outputs\live_update_cron.log 2>&1
 echo [%date% %time%] live_update done >> outputs\live_update_cron.log

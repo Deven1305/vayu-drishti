@@ -3,8 +3,8 @@ Dynamic import helper for modules in directories with digit-prefixed names.
 
 Usage:
     from utils.imports import load_module
-    dl = load_module("00_download/download_kaggle_aqi.py")
-    df = dl.load_city_day()
+    pl = load_module("04_serve/predict_lib.py")
+    models = pl.load_models()
 """
 
 from __future__ import annotations
@@ -24,8 +24,8 @@ def load_module(rel_path: str):
     (which is illegal for regular `import` statements).
 
     Example:
-        m = load_module("00_download/download_kaggle_aqi.py")
-        df = m.load_city_day()
+        m = load_module("04_serve/predict_lib.py")
+        models = m.load_models()
     """
     abs_path = ROOT / rel_path
     module_name = abs_path.stem + "_" + abs_path.parent.name.replace("-", "_")

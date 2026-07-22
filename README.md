@@ -14,6 +14,8 @@
 [![PostgreSQL](https://img.shields.io/badge/DB-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+**[▶ Watch the demo video](Demo_video.mp4)**
+
 </div>
 
 ---
@@ -127,11 +129,11 @@ vayu-drishti/
 ├── 00_download/      data ingestion — 20+ fetchers (OpenAQ, ERA5, FIRMS, CAMS, OSM, GEE…) + live_update.py
 ├── 01_preprocess/    pipeline_lib.py (features), build_table_a.py (training table), cpcb_aqi.py (CPCB AQI math)
 ├── 02_models/        train_forecast.py (XGBoost ladder), model_comparison.py, dl_bilstm.py, cnn_lstm_model.py
-├── 03_evaluate/      eda_report.py, test_model.py (2026 test), validate_cpcb.py, analyze_coverage.py
+├── 03_evaluate/      eda_report.py, test_model.py (2026 test), test_backend.py, analyze_coverage.py
 ├── 04_serve/         api.py (FastAPI), predict_lib.py (canonical inference), agents.py (5 agents), db.py
 ├── frontend/         Next.js dashboard (app/, components: Forecast, Attribution, Enforcement, Simulator, Advisor, Validation)
 ├── utils/            imports.py (dynamic module loader for numeric-prefix packages)
-├── tests/            smoke tests
+├── tests/            package init (the real test suite lives in 03_evaluate/)
 ├── outputs/          metrics.json, test_report.json, model_comparison.md, maps/*.png  ← reproducible proof
 ├── docs/             EDA report, TECHNICAL_DOCUMENTATION.md, images/
 ├── config.yaml       grids, features, model hyperparameters
@@ -165,7 +167,7 @@ conda activate aqi
 > Only needed if you are regenerating from raw data. The repo already ships the trained model
 > outputs (`outputs/`, `models/checkpoints/`) so you can serve immediately.
 ```bash
-# 1) download the datasets (see docs/02_DATASETS_30DAY_DOWNLOAD_PLAN.md for keys & portals)
+# 1) download the datasets (free API keys: NASA FIRMS, data.gov.in — see 00_download/*.py docstrings)
 python 00_download/download_all.py
 
 # 2) build the feature table (caches BLH-fill + fire features on first run)
