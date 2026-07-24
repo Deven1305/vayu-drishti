@@ -73,11 +73,14 @@ accuracy the test suite measured is byte-for-byte the accuracy the live API retu
   TROPOMI columns, land-use/calendar, and more.
 - **234,000+ stored forecasts** continuously validated against ground truth in PostgreSQL — a live,
   queryable accuracy ledger (`GET /validation/{city}`), not a one-time claim.
-- **Multi-model benchmark**: five ML families (ElasticNet, Random Forest, HistGradientBoosting,
-  LightGBM, XGBoost) run on the identical split; gradient-boosted trees win at this data scale, as
-  the literature predicts (Grinsztajn et al., NeurIPS 2022). Deep-learning architectures (BiLSTM,
-  CNN-LSTM) are **implemented and documented** in `02_models/` but not yet executed in this
-  environment (pending a GPU/torch setup) — see §9 honesty notes.
+- **Model choice justified, not assumed**: before committing to XGBoost, we benchmarked it against
+  four other ML families (ElasticNet, Random Forest, HistGradientBoosting, LightGBM) on the
+  identical train/test split. The linear model collapsed; gradient-boosted trees won by a wide
+  margin, exactly as the literature predicts (Grinsztajn et al., NeurIPS 2022). **XGBoost is the
+  only one taken to production** — it's what `predict_lib.py` actually loads and serves; the other
+  four exist only as a comparison artifact (`outputs/model_comparison.json`). Deep-learning
+  architectures (BiLSTM, CNN-LSTM) are **implemented and documented** in `02_models/` but not yet
+  executed in this environment (pending a GPU/torch setup).
 
 ---
 
